@@ -122,6 +122,21 @@
   .mission .form{justify-content:center;margin:34px auto 0}
   .mission .form input{flex:0 1 300px}
 
+  /* early access */
+  .ea{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,60px);align-items:center}
+  .ea-copy h2{margin-top:14px}
+  .ea-copy .lead{margin-top:16px}
+  .ea-copy .btn{margin-top:26px}
+  .ea-copy .note{color:var(--muted);font-size:13px;margin-top:16px}
+  .ea-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,34px);display:grid;gap:15px}
+  .field{display:grid;gap:7px}
+  .field label{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+  .field input,.field textarea{background:var(--ink);border:1px solid var(--line);color:var(--ivory);border-radius:10px;padding:12px 14px;font-size:15px;font-family:var(--sans);width:100%;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#5f5f66}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .ea-form .btn{margin-top:6px;justify-content:center}
+  @media(max-width:880px){.ea{grid-template-columns:1fr}}
+
   /* footer */
   footer{border-top:1px solid var(--line);padding:44px 0 62px}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -151,7 +166,7 @@
   <header class="nav" id="nav">
     <div class="wrap nav-in">
       <a class="brand" href="/"><img src="assets/favicon.png" alt="RavenPact logo" /><b>RavenPact</b></a>
-      <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
+      <a class="btn btn-gold" href="#early-access">Request early access</a>
     </div>
   </header>
 
@@ -164,10 +179,10 @@
           <h1 class="serif" data-reveal style="--d:.06s">Defensible decisions, end to end.</h1>
           <p class="sub" data-reveal style="--d:.14s">Redlines, approvals, obligations, and an immutable audit trail. The evidence to stand behind every position, on one intelligence core.</p>
           <div class="form" data-reveal style="--d:.2s" id="contact">
-            <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
-            <a class="btn btn-ghost" href="#pipeline">See what we're building</a>
+            <a class="btn btn-gold" href="#early-access">Request early access</a>
+            <a class="btn btn-ghost" href="https://calendly.com/dawit-assefa-ravenpact" target="_blank" rel="noopener">Book a demo</a>
           </div>
-          <div class="hint" data-reveal style="--d:.26s">For investors, partners, and grant teams: <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
+          <div class="hint" data-reveal style="--d:.26s">Investors, partners, and grant teams welcome: <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
         </div>
         <div class="hero-photo" data-reveal style="--d:.16s">
           <img src="assets/hero.jpg" alt="A sealed black contract with a gold wax seal" />
@@ -269,13 +284,36 @@
     </div>
   </section>
 
+  <!-- EARLY ACCESS -->
+  <section class="sec" id="early-access">
+    <div class="wrap ea">
+      <div class="ea-copy">
+        <div class="eyebrow" data-reveal>Early access</div>
+        <h2 data-reveal>Become an early design partner.</h2>
+        <p class="lead" data-reveal>We're onboarding a small group of teams and individuals to shape RavenPact and get first access. Tell us a little about you, or book a short call.</p>
+        <a class="btn btn-ghost" data-reveal href="https://calendly.com/dawit-assefa-ravenpact" target="_blank" rel="noopener">Book a 15-min call</a>
+        <p class="note" data-reveal>We reply personally. No spam, no obligation.</p>
+      </div>
+      <form class="ea-form" data-reveal action="https://formspree.io/f/mbdvnrkk" method="POST">
+        <div class="field"><label for="ea-name">Name</label><input id="ea-name" name="name" placeholder="Your name" required /></div>
+        <div class="field"><label for="ea-email">Work email</label><input id="ea-email" type="email" name="email" placeholder="you@company.com" required /></div>
+        <div class="field"><label for="ea-company">Company</label><input id="ea-company" name="company" placeholder="Company or organization" /></div>
+        <div class="field"><label for="ea-role">Role</label><input id="ea-role" name="role" placeholder="What you do" /></div>
+        <div class="field"><label for="ea-need">Your biggest contract headache</label><textarea id="ea-need" name="headache" rows="3" placeholder="What would you want RavenPact to solve first?"></textarea></div>
+        <input type="hidden" name="_subject" value="RavenPact early-access request" />
+        <button class="btn btn-gold" type="submit">Request early access</button>
+      </form>
+    </div>
+  </section>
+
   <!-- MISSION -->
   <section class="mission">
     <div class="wrap">
       <h2 class="serif" data-reveal>Every agreement, understood.</h2>
       <p class="lead" data-reveal>From boardrooms to kitchen tables, RavenPact is building a world where no one has to sign what they cannot see.</p>
-      <div class="form" data-reveal style="justify-content:center">
-        <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
+      <div class="form" data-reveal style="justify-content:center;gap:12px">
+        <a class="btn btn-gold" href="#early-access">Request early access</a>
+        <a class="btn btn-ghost" href="https://calendly.com/dawit-assefa-ravenpact" target="_blank" rel="noopener">Book a demo</a>
       </div>
     </div>
   </section>
