@@ -4,161 +4,145 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RavenPact — AI Contract Intelligence</title>
-<meta name="description" content="RavenPact is an AI contract-intelligence platform. It reads, scores, and explains contract risk at the clause level, and drafts negotiation-ready redlines in plain English." />
+<meta name="description" content="RavenPact reads, scores, and explains contract risk clause by clause, with redlines, approvals, obligations, and an immutable audit trail on one intelligence core." />
 <link rel="canonical" href="https://ravenpact.com" />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <meta property="og:title" content="RavenPact — AI Contract Intelligence" />
-<meta property="og:description" content="AI that reads, scores, and explains contract risk, negotiation-ready, in plain English." />
+<meta property="og:description" content="Defensible decisions, end to end. AI that reads, scores, and explains contract risk in plain English." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ravenpact.com" />
 <meta property="og:image" content="https://ravenpact.com/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --ink:#0F1115; --obsidian:#1A1D23; --panel:#20242C; --panel-2:#252A33; --gunmetal:#3C424B;
-    --gold:#C9A45C; --gold-soft:#D9BC82; --ivory:#F2ECE0; --slate:#8A9099; --line:rgba(255,255,255,.08);
-    --r:16px;
+    --ink:#131316; --ink-2:#0f0f12; --panel:#1a1a1f; --panel-2:#202027; --line:rgba(236,233,226,.09);
+    --gold:#C7A875; --gold-soft:#D8BE8F; --gold-dim:rgba(199,168,117,.14);
+    --ivory:#ECE9E2; --muted:#9a9a9f; --burgundy:#7c2a3a;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Plus Jakarta Sans',sans-serif;
+    --r:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--ivory);font-family:'Inter',sans-serif;line-height:1.65;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--ink);color:var(--ivory);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  .mont{font-family:'Montserrat',sans-serif}
-  h2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.01em}
-  .eyebrow{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.26em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-  .lead{color:#c5c9d0;font-size:clamp(16px,2vw,19px);max-width:60ch}
-  section{position:relative}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+  .serif{font-family:var(--serif)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:.005em}
+  h2 em{font-style:italic;color:var(--gold-soft)}
+  .eyebrow{font-family:var(--sans);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+  .lead{color:#c3c1ba;font-size:clamp(16px,1.9vw,19px);max-width:60ch;line-height:1.7}
 
   /* nav */
-  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
-    background:rgba(15,17,21,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);background:rgba(19,19,22,.7);border-bottom:1px solid transparent;transition:border-color .3s}
   header.nav.scrolled{border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{width:36px;height:36px;border-radius:9px}
-  .brand b{font-family:'Montserrat',sans-serif;font-weight:700;font-size:19px;letter-spacing:.03em}
-  .pill{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;border-radius:999px;
-    padding:10px 20px;transition:.2s;display:inline-block;line-height:1}
-  .pill-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#191307}
-  .pill-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:34px;height:34px;border-radius:8px}
+  .brand b{font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.16em;text-transform:uppercase}
+  .btn{font-family:var(--sans);font-weight:600;font-size:14px;border-radius:999px;padding:11px 22px;transition:.2s;display:inline-flex;align-items:center;gap:8px;line-height:1;cursor:pointer;border:0}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1408}
+  .btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold)}
 
   /* hero */
-  .hero{padding:clamp(48px,7vw,90px) 0 clamp(40px,5vw,64px)}
-  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-  .hero h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(36px,5.6vw,62px);
-    line-height:1.04;letter-spacing:-.02em;margin:16px 0 0;max-width:15ch}
-  .hero .sub{color:#c9cdd4;font-size:clamp(16px,2vw,20px);max-width:52ch;margin-top:20px}
-  .form{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-  .form input{background:var(--panel);border:1px solid var(--line);color:var(--ivory);
-    padding:14px 18px;border-radius:999px;font-size:15px;min-width:250px;flex:1;font-family:'Inter',sans-serif}
-  .form input::placeholder{color:#6d7480}
+  .hero{padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,46px)}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:.004em;max-width:12ch}
+  .hero .sub{color:#c3c1ba;font-size:clamp(16px,1.9vw,20px);max-width:46ch;margin-top:22px;line-height:1.65}
+  .form{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;max-width:460px}
+  .form input{background:var(--panel);border:1px solid var(--line);color:var(--ivory);padding:14px 18px;border-radius:999px;font-size:15px;min-width:220px;flex:1;font-family:var(--sans)}
+  .form input::placeholder{color:#6f6f74}
   .form input:focus{outline:none;border-color:var(--gold)}
-  .hint{color:var(--slate);font-size:13px;margin-top:13px}
+  .hint{color:var(--muted);font-size:13px;margin-top:13px}
   .hint a{color:var(--gold-soft)}
-  /* hero visual: real logo mark + animated gold pulse */
-  .mark-stage{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-width:400px;margin-left:auto}
-  .mark-stage img{width:64%;border-radius:26px;position:relative;z-index:2;
-    box-shadow:0 40px 90px rgba(0,0,0,.55)}
-  .pulse{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(201,164,92,.35);z-index:1}
-  .pulse.p2{inset:-4%;border-color:rgba(201,164,92,.16)}
-  @media (prefers-reduced-motion:no-preference){
-    .pulse{animation:breathe 5s ease-in-out infinite}
-    .pulse.p2{animation-delay:.6s}
-  }
-  @keyframes breathe{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.05);opacity:.25}}
+  .hero-photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.1;border:1px solid var(--line);
+    box-shadow:0 40px 100px rgba(0,0,0,.5)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  /* built-for strip */
+  .builtfor{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:clamp(38px,5vw,58px);padding-top:26px;border-top:1px solid var(--line)}
+  .builtfor .lbl{font-family:var(--sans);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--muted);margin-right:22px}
+  .builtfor a,.builtfor span.i{font-family:var(--serif);font-size:20px;color:#d6d3cc;padding:0 20px;border-left:1px solid var(--line)}
+  .builtfor span.i:first-of-type{border-left:0;padding-left:0}
 
-  /* generic section spacing */
+  /* conviction */
+  .conviction{text-align:center;padding:clamp(70px,10vw,130px) 0}
+  .conviction p{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4.4vw,46px);line-height:1.22;max-width:20ch;margin:0 auto;color:var(--ivory)}
+  .conviction p em{font-style:italic;color:var(--gold-soft)}
+  .conviction .u{display:inline-flex;align-items:center;gap:8px;margin-top:34px;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+
+  /* pipeline */
   .sec{padding:clamp(56px,8vw,104px) 0}
-  .sec-tight{padding:clamp(40px,6vw,72px) 0}
+  .pipe-head{max-width:60ch}
+  .pipe-head h2{margin-top:14px}
+  .pipe-head .lead{margin-top:18px}
+  .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:52px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;transition:border-color .25s,transform .25s}
+  .card:hover{border-color:rgba(199,168,117,.4);transform:translateY(-3px)}
+  .card .num{position:absolute;top:20px;right:22px;font-family:var(--serif);font-size:30px;color:rgba(199,168,117,.4)}
+  .tile{width:46px;height:46px;border-radius:11px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:20px}
+  .tile svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-family:var(--sans);font-weight:700;font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6}
 
-  /* story */
-  .story h2{max-width:20ch}
-  .story .lead{margin-top:22px}
-  .story .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:14px}
+  /* evidence band */
+  .band{position:relative;min-height:clamp(340px,46vw,540px);display:flex;align-items:center;overflow:hidden;background:#0b0b0e}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,19,22,.94) 0%,rgba(19,19,22,.5) 55%,rgba(19,19,22,.2) 100%)}
+  .band .wrap{position:relative;z-index:2}
+  .band h2{max-width:15ch}
+  .band p{color:#cfcdc6;max-width:44ch;margin-top:18px;font-size:clamp(16px,1.9vw,19px)}
 
-  /* full-bleed image band */
-  .band{position:relative;min-height:clamp(320px,44vw,520px);display:flex;align-items:flex-end;
-    background:#0c0d10;overflow:hidden}
-  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
-  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,17,21,.92) 0%,rgba(15,17,21,.35) 55%,transparent 100%)}
-  .band .wrap{position:relative;z-index:2;padding-bottom:clamp(36px,5vw,60px);padding-top:60px}
-  .band h2{max-width:16ch}
-  .band p{color:#cfd3d9;max-width:46ch;margin-top:16px;font-size:clamp(16px,2vw,19px)}
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+  .tier{border:1px solid var(--line);border-radius:var(--r);padding:38px;background:linear-gradient(180deg,rgba(236,233,226,.02),transparent)}
+  .tier .tag{font-family:var(--sans);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+  .tier h3{font-family:var(--serif);font-weight:600;font-size:30px;margin:14px 0 12px}
+  .tier p{color:var(--muted);font-size:15.5px;max-width:40ch;line-height:1.65}
 
-  /* how it works: numbered flow (no cards) */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px}
-  .step{padding:0 30px;border-left:1px solid var(--line)}
-  .step:first-child{padding-left:0;border-left:0}
-  .step .n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.1em}
-  .step h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:20px;margin:16px 0 8px}
-  .step p{color:var(--slate);font-size:15px}
-
-  /* differentiators: asymmetric bento */
-  .bento{display:grid;grid-template-columns:1.4fr 1fr;grid-auto-rows:1fr;gap:18px;margin-top:52px}
-  .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px}
-  .tile.big{grid-row:span 2;justify-content:space-between;
-    background:radial-gradient(120% 120% at 100% 0%,rgba(201,164,92,.12),transparent 55%),var(--panel)}
-  .tile .k{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(19px,2.2vw,24px)}
-  .tile p{color:#aeb3ba;font-size:15px;margin-top:10px}
-  .tile.big .k{font-size:clamp(24px,3vw,32px)}
-
-  /* tiers split */
-  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
-  .tier{border:1px solid var(--line);border-radius:var(--r);padding:34px;background:rgba(255,255,255,.015)}
-  .tier .tag{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--gold-soft)}
-  .tier h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:24px;margin:12px 0 10px}
-  .tier p{color:var(--slate);font-size:15.5px;max-width:38ch}
-
-  /* roadmap timeline */
-  .timeline{margin-top:52px;position:relative;padding-left:30px}
-  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
-  .mile{position:relative;padding:0 0 34px 26px}
+  /* roadmap */
+  .timeline{margin-top:52px;position:relative;padding-left:8px}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .mile{position:relative;padding:0 0 36px 34px}
   .mile:last-child{padding-bottom:0}
-  .mile::before{content:"";position:absolute;left:-30px;top:5px;width:13px;height:13px;border-radius:50%;
-    background:var(--ink);border:2px solid var(--gunmetal)}
-  .mile.now::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(201,164,92,.15)}
-  .mile .when{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-  .mile h3{font-family:'Montserrat',sans-serif;font-weight:700;font-size:19px;margin:6px 0 6px}
-  .mile p{color:var(--slate);font-size:15px;max-width:52ch}
+  .mile::before{content:"";position:absolute;left:1px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--panel-2)}
+  .mile.now::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px rgba(199,168,117,.14)}
+  .mile .when{font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:var(--gold)}
+  .mile h3{font-family:var(--serif);font-weight:600;font-size:24px;margin:6px 0 6px}
+  .mile p{color:var(--muted);font-size:15px;max-width:54ch}
 
-  /* mission + cta */
-  .mission{text-align:center;padding:clamp(64px,9vw,120px) 0}
-  .mission h2{font-size:clamp(30px,5vw,52px);max-width:16ch;margin:0 auto}
+  /* mission */
+  .mission{text-align:center;padding:clamp(70px,10vw,130px) 0}
+  .mission h2{font-size:clamp(34px,6vw,64px);max-width:15ch;margin:0 auto;font-weight:600}
   .mission .lead{margin:22px auto 0;text-align:center}
-  .mission .form{justify-content:center;margin-top:34px}
-  .mission .form input{flex:0 1 320px}
+  .mission .form{justify-content:center;margin:34px auto 0}
+  .mission .form input{flex:0 1 300px}
 
   /* footer */
-  footer{border-top:1px solid var(--line);padding:40px 0 60px}
-  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
-  .foot .sig{font-family:'Montserrat',sans-serif;font-weight:600;font-size:17px}
-  .foot .links{display:flex;gap:22px;color:var(--slate);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:44px 0 62px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot .sig{font-family:var(--serif);font-size:22px;letter-spacing:.02em}
+  .foot .links{display:flex;gap:24px;color:var(--muted);font-size:14px}
   .foot .links a:hover{color:var(--gold)}
-  .disclaimer{color:#6a7079;font-size:12.5px;max-width:640px;margin-top:22px}
-  .copyright{color:#565c65;font-size:12px;margin-top:12px}
+  .disclaimer{color:#6a6a6f;font-size:12.5px;max-width:640px;margin-top:22px;line-height:1.6}
+  .copyright{color:#54545a;font-size:12px;margin-top:12px}
 
-  /* reveal motion */
-  [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  /* motion */
+  [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
   [data-reveal].in{opacity:1;transform:none}
-  .hero [data-reveal]{transition-delay:var(--d,0s)}
   @media (prefers-reduced-motion:reduce){
     [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
-    .pulse{animation:none!important}
     html{scroll-behavior:auto}
   }
-
-  @media(max-width:860px){
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .mark-stage{margin:0 auto;max-width:300px;order:-1}
-    .story .cols,.steps,.bento,.tiers{grid-template-columns:1fr}
-    .step{border-left:0;padding:0 0 8px}
-    .tile.big{grid-row:auto}
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-photo{order:-1;aspect-ratio:16/10}
+    .tiers{grid-template-columns:1fr}
+    .builtfor span.i,.builtfor a{font-size:17px;padding:0 12px}
   }
 </style>
 </head>
@@ -167,91 +151,103 @@
   <header class="nav" id="nav">
     <div class="wrap nav-in">
       <a class="brand" href="/"><img src="assets/logo.png" alt="RavenPact logo" /><b>RavenPact</b></a>
-      <a class="pill pill-gold" href="#waitlist">Request early access</a>
+      <a class="btn btn-gold" href="#waitlist">Request early access</a>
     </div>
   </header>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow" data-reveal style="--d:0s">AI Contract Intelligence</div>
-        <h1 data-reveal style="--d:.08s">Understand every contract before you sign.</h1>
-        <p class="sub" data-reveal style="--d:.16s">RavenPact's AI reads, scores, and explains contract risk in plain English, with the reasoning behind every flag.</p>
-        <form class="form" data-reveal style="--d:.24s" onsubmit="return joinWaitlist(event)" id="waitlist">
-          <input type="email" id="wl-email" placeholder="you@company.com" required aria-label="Email address" />
-          <button class="pill pill-gold" type="submit">Request early access</button>
-        </form>
-        <div class="hint" data-reveal style="--d:.3s">Or email <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
-      </div>
-      <div class="mark-stage" data-reveal style="--d:.2s">
-        <span class="pulse p2"></span><span class="pulse"></span>
-        <img src="assets/logo.png" alt="RavenPact mark" />
-      </div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section class="sec story">
     <div class="wrap">
-      <div class="eyebrow" data-reveal>Why RavenPact</div>
-      <h2 data-reveal>Contracts run everything. Understanding them shouldn't be a luxury.</h2>
-      <div class="cols">
-        <p class="lead" data-reveal>Every deal, job, lease, and partnership lives or dies in the fine print. Yet reading it well is slow, expensive, and often gatekept behind hourly legal fees, so people sign what they cannot fully see.</p>
-        <p class="lead" data-reveal>RavenPact exists to change that. It reads every clause the way a careful expert would, surfaces the risk that actually matters, and explains it in language anyone can act on. Clarity, not a bill by the hour.</p>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow" data-reveal>From intake to renewal</div>
+          <h1 class="serif" data-reveal style="--d:.06s">Defensible decisions, end to end.</h1>
+          <p class="sub" data-reveal style="--d:.14s">Redlines, approvals, obligations, and an immutable audit trail. The evidence to stand behind every position, on one intelligence core.</p>
+          <form class="form" data-reveal style="--d:.2s" onsubmit="return joinWaitlist(event)" id="waitlist">
+            <input type="email" id="wl-email" placeholder="you@company.com" required aria-label="Email address" />
+            <button class="btn btn-gold" type="submit">Request early access</button>
+          </form>
+          <div class="hint" data-reveal style="--d:.26s">Or email <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
+        </div>
+        <div class="hero-photo" data-reveal style="--d:.16s">
+          <img src="assets/hero.jpg" alt="A sealed black contract with a gold wax seal" />
+        </div>
+      </div>
+      <div class="builtfor" data-reveal>
+        <span class="lbl">Built for</span>
+        <span class="i">Legal</span><a href="#">Finance</a><a href="#">Procurement</a><a href="#">Revenue Ops</a><a href="#">Security</a><a href="#">Compliance</a>
       </div>
     </div>
   </section>
 
-  <!-- IMAGE BAND -->
-  <section class="band" aria-hidden="false">
-    <img src="assets/story.jpg" alt="A contract on a dark surface with key lines highlighted in gold" loading="lazy" />
+  <!-- CONVICTION -->
+  <section class="conviction">
     <div class="wrap">
-      <h2 data-reveal>It reads the page so nothing important slips past.</h2>
-      <p data-reveal>Clause by clause, RavenPact scores risk, flags what needs attention, and shows its work.</p>
+      <p data-reveal>Every contract is a decision waiting to be made. RavenPact makes it <em>defensible</em>: read, scored, and explained, with the evidence to back it.</p>
+      <div class="u" data-reveal>Our conviction</div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
+  <!-- PIPELINE -->
   <section class="sec">
     <div class="wrap">
-      <h2 data-reveal>From upload to answer in seconds.</h2>
-      <div class="steps">
-        <div class="step" data-reveal><div class="n">01</div><h3>Bring any contract</h3><p>Upload a PDF, a doc, or a photo. No template, no setup.</p></div>
-        <div class="step" data-reveal><div class="n">02</div><h3>RavenPact reads and scores</h3><p>Every clause is analyzed and ranked by real risk, in seconds.</p></div>
-        <div class="step" data-reveal><div class="n">03</div><h3>Act with confidence</h3><p>Get plain-English redlines and a clear verdict you can use.</p></div>
+      <div class="pipe-head">
+        <div class="eyebrow" data-reveal>One pipeline, end to end</div>
+        <h2 data-reveal>From upload to signature, without the handoffs.</h2>
+        <p class="lead" data-reveal>Upload, analyze, review, negotiate, sign. Every stage hands you into the next with live context preserved.</p>
+      </div>
+      <div class="pipe">
+        <div class="card" data-reveal>
+          <span class="num serif">01</span>
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+          <h3>Upload</h3><p>Bring any agreement: PDF, DOCX, images, even audio. Normalized to clean text automatically.</p>
+        </div>
+        <div class="card" data-reveal style="--d:.05s">
+          <span class="num serif">02</span>
+          <div class="tile"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/><path d="M11 8v6M8 11h6"/></svg></div>
+          <h3>Analyze</h3><p>78 specialized agents read, score, and explain risk in seconds, with checks guarding every output.</p>
+        </div>
+        <div class="card" data-reveal style="--d:.1s">
+          <span class="num serif">03</span>
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div>
+          <h3>Review</h3><p>A clause-by-clause approval rail, severity badges, citations, and an auto-built briefing for the deal.</p>
+        </div>
+        <div class="card" data-reveal style="--d:.15s">
+          <span class="num serif">04</span>
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 18v-2a4 4 0 0 1 4-4h8"/><path d="M13 9l3-3-3-3"/><circle cx="6" cy="20" r="2"/></svg></div>
+          <h3>Negotiate</h3><p>Redline sessions, playbook checks, and approval chains keep counsel, finance, and procurement aligned.</p>
+        </div>
+        <div class="card" data-reveal style="--d:.2s">
+          <span class="num serif">05</span>
+          <div class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1 8 4-2 4 2-1-8"/></svg></div>
+          <h3>Sign</h3><p>Obligations, renewals, and an immutable trail that stands behind every decision from signature onward.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- DIFFERENTIATORS -->
-  <section class="sec-tight">
+  <!-- EVIDENCE BAND -->
+  <section class="band">
+    <img src="assets/story.jpg" alt="A contract on a dark surface with key lines highlighted in gold" loading="lazy" />
     <div class="wrap">
-      <div class="eyebrow" data-reveal>What makes it different</div>
-      <div class="bento">
-        <div class="tile big" data-reveal>
-          <div class="k">Explainable by design</div>
-          <p>Every flag traces back to the exact clause and the reasoning behind it. No black box, no blind trust. You see why, not just what.</p>
-        </div>
-        <div class="tile" data-reveal><div class="k">Clause-level scoring</div><p>Risk ranked line by line, so the few that matter rise to the top.</p></div>
-        <div class="tile" data-reveal><div class="k">Negotiation-ready</div><p>Redline suggestions written to send, not to decode.</p></div>
-      </div>
+      <h2 data-reveal>An immutable trail behind every decision.</h2>
+      <p data-reveal>From the first upload to the final signature, the reasoning is recorded, cited, and ready to defend.</p>
     </div>
   </section>
 
   <!-- TIERS -->
-  <section class="sec-tight">
+  <section class="sec">
     <div class="wrap">
       <h2 data-reveal>Built for both sides of the table.</h2>
       <div class="tiers">
         <div class="tier" data-reveal>
           <div class="tag">For teams</div>
-          <h3>Enterprise</h3>
+          <h3 class="serif">Enterprise</h3>
           <p>Contract risk-intelligence and negotiation for corporate and legal teams, built for security and compliance.</p>
         </div>
-        <div class="tier" data-reveal>
+        <div class="tier" data-reveal style="--d:.08s">
           <div class="tag">For everyone</div>
-          <h3>Consumer</h3>
+          <h3 class="serif">Consumer</h3>
           <p>Plain-English contract analysis for individuals and small businesses, widening access to legal understanding.</p>
         </div>
       </div>
@@ -262,25 +258,25 @@
   <section class="sec">
     <div class="wrap">
       <div class="eyebrow" data-reveal>Where we're headed</div>
-      <h2 data-reveal>A clear line from today to what's next.</h2>
+      <h2 data-reveal>A clear line to what's next.</h2>
       <div class="timeline">
-        <div class="mile now" data-reveal><div class="when">Now</div><h3>Waitlist open</h3><p>The site is live and early-access signups are open. This is where it starts.</p></div>
-        <div class="mile" data-reveal><div class="when">Next</div><h3>Enterprise private beta</h3><p>Clause-level risk analysis and negotiation-ready redlines for the first legal and business teams.</p></div>
-        <div class="mile" data-reveal><div class="when">Then</div><h3>Consumer app</h3><p>Plain-English contract analysis on mobile, putting the same clarity in everyone's hands.</p></div>
-        <div class="mile" data-reveal><div class="when">On the horizon</div><h3>API and integrations</h3><p>Connect RavenPact to the tools where contracts already live, across more jurisdictions.</p></div>
+        <div class="mile now" data-reveal><div class="when">Now</div><h3 class="serif">Waitlist open</h3><p>The site is live and early-access signups are open. This is where it starts.</p></div>
+        <div class="mile" data-reveal><div class="when">Next</div><h3 class="serif">Enterprise private beta</h3><p>Clause-level risk analysis and negotiation-ready redlines for the first legal and business teams.</p></div>
+        <div class="mile" data-reveal><div class="when">Then</div><h3 class="serif">Consumer app</h3><p>Plain-English contract analysis on mobile, putting the same clarity in everyone's hands.</p></div>
+        <div class="mile" data-reveal><div class="when">On the horizon</div><h3 class="serif">API and integrations</h3><p>Connect RavenPact to the tools where contracts already live, across more jurisdictions.</p></div>
       </div>
-      <p class="hint" data-reveal style="margin-top:24px">A direction we're building toward, shared openly. Timing will evolve as we learn.</p>
+      <p class="hint" data-reveal style="margin-top:26px">A direction we are building toward, shared openly. Timing will evolve as we learn.</p>
     </div>
   </section>
 
-  <!-- MISSION + CTA -->
+  <!-- MISSION -->
   <section class="mission">
     <div class="wrap">
-      <h2 data-reveal>Every agreement, understood.</h2>
+      <h2 class="serif" data-reveal>Every agreement, understood.</h2>
       <p class="lead" data-reveal>From boardrooms to kitchen tables, RavenPact is building a world where no one has to sign what they cannot see.</p>
       <form class="form" data-reveal onsubmit="return joinWaitlist(event)">
         <input type="email" id="wl-email-2" placeholder="you@company.com" required aria-label="Email address" />
-        <button class="pill pill-gold" type="submit">Request early access</button>
+        <button class="btn btn-gold" type="submit">Request early access</button>
       </form>
       <div class="hint" data-reveal>Or email <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
     </div>
@@ -302,29 +298,21 @@
   </footer>
 
   <script>
-    // scroll-reveal via IntersectionObserver (no scroll listeners)
     (function(){
       var els=document.querySelectorAll('[data-reveal]');
       if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
-      },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+      var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
       els.forEach(function(e){io.observe(e)});
-      // nav border on scroll (via a sentinel, not a scroll listener)
-      var nav=document.getElementById('nav');
-      var sentinel=document.createElement('div');sentinel.style.cssText='position:absolute;top:0;height:1px;width:1px';
-      document.body.prepend(sentinel);
-      new IntersectionObserver(function(e){nav.classList.toggle('scrolled',!e[0].isIntersecting);}).observe(sentinel);
+      var nav=document.getElementById('nav'),s=document.createElement('div');
+      s.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(s);
+      new IntersectionObserver(function(e){nav.classList.toggle('scrolled',!e[0].isIntersecting)}).observe(s);
     })();
-    // waitlist: opens a pre-filled email (zero backend). Swap for Formspree/Tally for silent capture.
     function joinWaitlist(e){
       e.preventDefault();
-      var box=e.target.querySelector('input[type=email]');
-      var email=(box&&box.value||'').trim(); if(!email)return false;
-      var s=encodeURIComponent('RavenPact early access request');
-      var b=encodeURIComponent('Please add me to the RavenPact waitlist.\n\nEmail: '+email);
-      window.location.href='mailto:dawit.assefa@ravenpact.com?subject='+s+'&body='+b;
-      return false;
+      var box=e.target.querySelector('input[type=email]'),email=(box&&box.value||'').trim();
+      if(!email)return false;
+      var s=encodeURIComponent('RavenPact early access request'),b=encodeURIComponent('Please add me to the RavenPact waitlist.\n\nEmail: '+email);
+      window.location.href='mailto:dawit.assefa@ravenpact.com?subject='+s+'&body='+b;return false;
     }
   </script>
 </body>
