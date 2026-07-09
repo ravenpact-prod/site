@@ -305,13 +305,6 @@
       s.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(s);
       new IntersectionObserver(function(e){nav.classList.toggle('scrolled',!e[0].isIntersecting)}).observe(s);
     })();
-    function joinWaitlist(e){
-      e.preventDefault();
-      var box=e.target.querySelector('input[type=email]'),email=(box&&box.value||'').trim();
-      if(!email)return false;
-      var s=encodeURIComponent('RavenPact early access request'),b=encodeURIComponent('Please add me to the RavenPact waitlist.\n\nEmail: '+email);
-      window.location.href='mailto:dawit.assefa@ravenpact.com?subject='+s+'&body='+b;return false;
-    }
   </script>
 </body>
 </html>
