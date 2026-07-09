@@ -41,7 +41,7 @@
   header.nav.scrolled{border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand img{width:34px;height:34px;border-radius:8px}
+  .brand img{width:38px;height:38px;border-radius:9px;border:1px solid var(--line)}
   .brand b{font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.16em;text-transform:uppercase}
   .btn{font-family:var(--sans);font-weight:600;font-size:14px;border-radius:999px;padding:11px 22px;transition:.2s;display:inline-flex;align-items:center;gap:8px;line-height:1;cursor:pointer;border:0}
   .btn-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1408}
@@ -150,8 +150,8 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="/"><img src="assets/logo.png" alt="RavenPact logo" /><b>RavenPact</b></a>
-      <a class="btn btn-gold" href="#waitlist">Request early access</a>
+      <a class="brand" href="/"><img src="assets/favicon.png" alt="RavenPact logo" /><b>RavenPact</b></a>
+      <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
     </div>
   </header>
 
@@ -163,11 +163,11 @@
           <div class="eyebrow" data-reveal>From intake to renewal</div>
           <h1 class="serif" data-reveal style="--d:.06s">Defensible decisions, end to end.</h1>
           <p class="sub" data-reveal style="--d:.14s">Redlines, approvals, obligations, and an immutable audit trail. The evidence to stand behind every position, on one intelligence core.</p>
-          <form class="form" data-reveal style="--d:.2s" onsubmit="return joinWaitlist(event)" id="waitlist">
-            <input type="email" id="wl-email" placeholder="you@company.com" required aria-label="Email address" />
-            <button class="btn btn-gold" type="submit">Request early access</button>
-          </form>
-          <div class="hint" data-reveal style="--d:.26s">Or email <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
+          <div class="form" data-reveal style="--d:.2s" id="contact">
+            <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
+            <a class="btn btn-ghost" href="#pipeline">See what we're building</a>
+          </div>
+          <div class="hint" data-reveal style="--d:.26s">For investors, partners, and grant teams: <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
         </div>
         <div class="hero-photo" data-reveal style="--d:.16s">
           <img src="assets/hero.jpg" alt="A sealed black contract with a gold wax seal" />
@@ -189,12 +189,12 @@
   </section>
 
   <!-- PIPELINE -->
-  <section class="sec">
+  <section class="sec" id="pipeline">
     <div class="wrap">
       <div class="pipe-head">
-        <div class="eyebrow" data-reveal>One pipeline, end to end</div>
+        <div class="eyebrow" data-reveal>The platform we're building</div>
         <h2 data-reveal>From upload to signature, without the handoffs.</h2>
-        <p class="lead" data-reveal>Upload, analyze, review, negotiate, sign. Every stage hands you into the next with live context preserved.</p>
+        <p class="lead" data-reveal>One intelligence core across the contract lifecycle: upload, analyze, review, negotiate, sign. Each stage hands you into the next with live context preserved.</p>
       </div>
       <div class="pipe">
         <div class="card" data-reveal>
@@ -260,7 +260,7 @@
       <div class="eyebrow" data-reveal>Where we're headed</div>
       <h2 data-reveal>A clear line to what's next.</h2>
       <div class="timeline">
-        <div class="mile now" data-reveal><div class="when">Now</div><h3 class="serif">Waitlist open</h3><p>The site is live and early-access signups are open. This is where it starts.</p></div>
+        <div class="mile now" data-reveal><div class="when">Now</div><h3 class="serif">Building the platform</h3><p>Core intelligence and workflow under active development, with the first private pilots ahead.</p></div>
         <div class="mile" data-reveal><div class="when">Next</div><h3 class="serif">Enterprise private beta</h3><p>Clause-level risk analysis and negotiation-ready redlines for the first legal and business teams.</p></div>
         <div class="mile" data-reveal><div class="when">Then</div><h3 class="serif">Consumer app</h3><p>Plain-English contract analysis on mobile, putting the same clarity in everyone's hands.</p></div>
         <div class="mile" data-reveal><div class="when">On the horizon</div><h3 class="serif">API and integrations</h3><p>Connect RavenPact to the tools where contracts already live, across more jurisdictions.</p></div>
@@ -274,11 +274,9 @@
     <div class="wrap">
       <h2 class="serif" data-reveal>Every agreement, understood.</h2>
       <p class="lead" data-reveal>From boardrooms to kitchen tables, RavenPact is building a world where no one has to sign what they cannot see.</p>
-      <form class="form" data-reveal onsubmit="return joinWaitlist(event)">
-        <input type="email" id="wl-email-2" placeholder="you@company.com" required aria-label="Email address" />
-        <button class="btn btn-gold" type="submit">Request early access</button>
-      </form>
-      <div class="hint" data-reveal>Or email <a href="mailto:dawit.assefa@ravenpact.com">dawit.assefa@ravenpact.com</a></div>
+      <div class="form" data-reveal style="justify-content:center">
+        <a class="btn btn-gold" href="mailto:dawit.assefa@ravenpact.com?subject=RavenPact%20intro">Get in touch</a>
+      </div>
     </div>
   </section>
 
