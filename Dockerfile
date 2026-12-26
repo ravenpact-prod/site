@@ -7,7 +7,7 @@ RUN sed -i 's|^user  nginx;|# user nginx;|' /etc/nginx/nginx.conf && \
     rm -f /etc/nginx/conf.d/default.conf
 
 COPY nginx.conf /etc/nginx/conf.d/site.conf
-COPY index.html /usr/share/nginx/html/index.html
+COPY index.html robots.txt /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 
 RUN chown -R 1000:1000 /var/cache/nginx /var/log/nginx /etc/nginx/conf.d /usr/share/nginx/html
